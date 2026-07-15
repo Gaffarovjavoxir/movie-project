@@ -1,0 +1,255 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #050505;
+    color: #fff;
+}
+
+.hero {
+    min-height: 100vh;
+    background-size: cover;
+    background-position: center;
+    padding: 120px 8% 80px;
+}
+
+.hero.interstellar {
+    background:
+        linear-gradient(rgba(0, 0, 0, .82), rgba(0, 0, 0, .95)),
+        url("imgs/interstellar.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero.johnwick {
+    background:
+        linear-gradient(rgba(0, 0, 0, .82), rgba(0, 0, 0, .95)),
+        url("imgs/johnwick4.jpg");
+}
+
+.hero.dune {
+    background:
+        linear-gradient(rgba(0, 0, 0, .82), rgba(0, 0, 0, .95)),
+        url("imgs/dune2.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero.joker {
+    background:
+        linear-gradient(rgba(0, 0, 0, .82), rgba(0, 0, 0, .95)),
+        url("imgs/joker.jpg");
+}
+
+.hero.endgame {
+    background:
+        linear-gradient(rgba(0, 0, 0, .82), rgba(0, 0, 0, .95)),
+        url("imgs/endgame.jpg");
+}
+
+.hero.oppenheimer {
+    background:
+        linear-gradient(rgba(0, 0, 0, .82), rgba(0, 0, 0, .95)),
+        url("imgs/oppenheimer.jpg");
+}
+
+.hero.inception {
+    background:
+        linear-gradient(rgba(0, 0, 0, .82), rgba(0, 0, 0, .95)),
+        url("imgs/inception.jpg");
+}
+
+.hero.batman {
+    background:
+        linear-gradient(rgba(0, 0, 0, .82), rgba(0, 0, 0, .95)),
+        url("imgs/batman.jpg");
+}
+
+.hero.darkknight {
+    background:
+        linear-gradient(rgba(0, 0, 0, .82), rgba(0, 0, 0, .95)),
+        url("imgs/darkknight.jpg");
+}
+
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(15px);
+    background: rgba(0, 0, 0, .35);
+    z-index: 100;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo i {
+    font-size: 30px;
+    color: #ffb400;
+}
+
+.logo h2 {
+    font-size: 34px;
+}
+
+.back {
+    text-decoration: none;
+    color: #fff;
+    border: 2px solid #ffb400;
+    padding: 12px 28px;
+    border-radius: 40px;
+    transition: .3s;
+}
+
+.back:hover {
+    background: #ffb400;
+    color: #000;
+}
+
+.content {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.content h1 {
+    font-size: 78px;
+    margin-bottom: 20px;
+}
+
+.info {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    font-size: 22px;
+    color: #ddd;
+    margin-bottom: 45px;
+}
+
+.video {
+    margin: 40px 0 60px;
+}
+
+iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: none;
+    border-radius: 20px;
+    display: block;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, .6);
+}
+
+.description {
+    max-width: 950px;
+    margin-top: 50px;
+    padding: 35px;
+    background: rgba(15, 15, 15, .88);
+    border-radius: 18px;
+    border: 1px solid rgba(255, 180, 0, .15);
+}
+
+.description h2 {
+    font-size: 34px;
+    color: #ffb400;
+    margin-bottom: 18px;
+}
+
+.description p {
+    color: #ddd;
+    font-size: 20px;
+    line-height: 1.9;
+    margin-bottom: 35px;
+}
+
+.description h3 {
+    color: #ffb400;
+    font-size: 24px;
+    margin: 25px 0 10px;
+}
+
+.description ul {
+    list-style: none;
+}
+
+.description li {
+    color: #ddd;
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.movie-details {
+    width: 85%;
+    max-width: 1200px;
+    margin: 70px auto;
+}
+
+.rating-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: #111;
+    border: 2px solid #ffb400;
+    border-radius: 40px;
+    padding: 15px 30px;
+    margin-bottom: 40px;
+    font-size: 22px;
+}
+
+.rating-box strong {
+    color: #ffb400;
+}
+
+.story {
+    margin-bottom: 60px;
+}
+
+.story h2 {
+    font-size: 40px;
+    color: #ffb400;
+    margin-bottom: 20px;
+}
+
+.story p {
+    color: #ddd;
+    font-size: 20px;
+    line-height: 1.8;
+    max-width: 900px;
+}
+
+.extra-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.extra-info div {
+    flex: 1;
+    min-width: 250px;
+    background: #111;
+    padding: 25px;
+    border-radius: 18px;
+    border: 1px solid #222;
+}
+
+.extra-info h3 {
+    color: #ffb400;
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+
+.extra-info p {
+    color: #ddd;
+    line-height: 1.8;
+}
