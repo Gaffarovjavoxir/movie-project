@@ -16,6 +16,7 @@ const genreNames = {
 };
 
 genreTitle.textContent = genreNames[genre] || "Genre";
+document.title = (genreNames[genre] || "Genre") + " - Free Movies";
 
 const filtered = movies.filter(m => m.genre === genre);
 
@@ -30,7 +31,8 @@ if (filtered.length === 0) {
 
         genreMovies.innerHTML += `
             <div class="movie-card">
-                <img src="${movie.poster}" alt="${movie.title}">
+                <button class="fav-btn" data-id="${movie.id}">♡</button>
+                <img src="${movie.poster}" alt="${movie.title}" loading="lazy">
                 <h3>${movie.title}</h3>
                 <p>${imdbText}</p>
                 ${buttonHtml}

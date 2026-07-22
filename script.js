@@ -1,3 +1,29 @@
+/* ===== THEME TOGGLE (Dark/Light) ===== */
+const themeToggle = document.getElementById("themeToggle");
+
+function applyTheme(theme) {
+    if (theme === "light") {
+        document.body.classList.add("light-mode");
+        if (themeToggle) themeToggle.textContent = "☀️";
+    } else {
+        document.body.classList.remove("light-mode");
+        if (themeToggle) themeToggle.textContent = "🌙";
+    }
+}
+
+const savedTheme = localStorage.getItem("fm_theme") || "dark";
+applyTheme(savedTheme);
+
+if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+        const isLight = document.body.classList.contains("light-mode");
+        const newTheme = isLight ? "dark" : "light";
+        localStorage.setItem("fm_theme", newTheme);
+        applyTheme(newTheme);
+    });
+}
+
+/* ===== SEARCH ===== */
 const searchIcon = document.getElementById("searchIcon");
 const searchInput = document.getElementById("searchInput");
 
@@ -36,7 +62,7 @@ if (searchIcon && searchInput) {
     });
 }
 
-
+/* ===== BURGER MENU ===== */
 const burger = document.getElementById("burger");
 const navLinks = document.getElementById("navLinks");
 
@@ -52,6 +78,7 @@ if (burger && navLinks) {
     });
 }
 
+/* ===== TRAILER MODAL ===== */
 const trailerModal = document.getElementById("trailerModal");
 const trailerFrame = document.getElementById("trailerFrame");
 const closeModal = document.getElementById("closeModal");
@@ -85,7 +112,7 @@ if (trailerModal) {
     });
 }
 
-
+/* ===== LOGIN / REGISTER ===== */
 const loginBtn = document.getElementById("loginBtn");
 const authModal = document.getElementById("authModal");
 const closeAuthModal = document.getElementById("closeAuthModal");
@@ -112,10 +139,11 @@ if (loginBtn) {
     loginBtn.addEventListener("click", () => {
         const currentUser = localStorage.getItem("fm_currentUser");
         if (currentUser) {
-
+            // Foydalanuvchi allaqachon login qilgan - chiqishni so'raymiz
             if (confirm("Akkountdan chiqmoqchimisiz?")) {
                 localStorage.removeItem("fm_currentUser");
                 updateLoginButton();
+                initFavButtons();
             }
         } else if (authModal) {
             authModal.classList.add("active");
@@ -166,6 +194,7 @@ if (registerForm) {
         registerForm.reset();
         authModal.classList.remove("active");
         updateLoginButton();
+        initFavButtons();
     });
 }
 
@@ -189,5 +218,72 @@ if (loginForm) {
         loginForm.reset();
         authModal.classList.remove("active");
         updateLoginButton();
+        initFavButtons();
     });
 }
+
+/* ===== FAVORITES / WATCHLIST ===== */
+function getFavKey() {
+    const currentUser = localStorage.getItem("fm_currentUser");
+    return currentUser ? `fm_favorites_${currentUser}` : null;
+}
+
+function getFavorites() {
+    const key = getFavKey();
+    if (!key) return [];
+    return JSON.parse(localStorage.getItem(key) || "[]");
+}
+
+function isFavorite(movieId) {
+    return getFavorites().includes(movieId);
+}
+
+function toggleFavorite(movieId) {
+    const key = getFavKey();
+    if (!key) {
+        if (authModal) authModal.classList.add("active");
+        return null;
+    }
+
+    let favs = getFavorites();
+    let nowActive;
+
+    if (favs.includes(movieId)) {
+        favs = favs.filter(id => id !== movieId);
+        nowActive = false;
+    } else {
+        favs.push(movieId);
+        nowActive = true;
+    }
+
+    localStorage.setItem(key, JSON.stringify(favs));
+    return nowActive;
+}
+
+function initFavButtons() {
+    document.querySelectorAll(".fav-btn").forEach(btn => {
+        const movieId = btn.getAttribute("data-id");
+        if (!movieId) return;
+
+        const isInline = btn.classList.contains("fav-btn-inline");
+        const active = isFavorite(movieId);
+
+        btn.classList.toggle("active", active);
+        btn.textContent = isInline
+            ? (active ? "♥ In My List" : "♡ Add to My List")
+            : (active ? "♥" : "♡");
+
+        btn.onclick = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const result = toggleFavorite(movieId);
+            if (result === null) return;
+            btn.classList.toggle("active", result);
+            btn.textContent = isInline
+                ? (result ? "♥ In My List" : "♡ Add to My List")
+                : (result ? "♥" : "♡");
+        };
+    });
+}
+
+initFavButtons();

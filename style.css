@@ -1,3 +1,33 @@
+:root {
+    --bg-main: #0b0b0b;
+    --bg-card: #141414;
+    --bg-card-alt: #111;
+    --bg-header: rgba(0, 0, 0, .35);
+    --bg-input: rgba(255, 255, 255, .05);
+    --text-main: #fff;
+    --text-muted: #ddd;
+    --text-dim: #999;
+    --text-faint: #888;
+    --border-color: #222;
+    --border-soft: #333;
+    --accent: #ffb400;
+}
+
+body.light-mode {
+    --bg-main: #f4f4f4;
+    --bg-card: #ffffff;
+    --bg-card-alt: #ececec;
+    --bg-header: rgba(255, 255, 255, .75);
+    --bg-input: rgba(0, 0, 0, .05);
+    --text-main: #111;
+    --text-muted: #333;
+    --text-dim: #555;
+    --text-faint: #666;
+    --border-color: #ddd;
+    --border-soft: #ccc;
+    --accent: #e0940a;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -7,8 +37,9 @@
 }
 
 body {
-    background: #0b0b0b;
-    color: #fff;
+    background: var(--bg-main);
+    color: var(--text-main);
+    transition: background .3s, color .3s;
 }
 
 .container {
@@ -35,8 +66,8 @@ body {
     left: 0;
     z-index: 1000;
     backdrop-filter: blur(12px);
-    background: rgba(0, 0, 0, .35);
-    border-bottom: 1px solid rgba(255, 255, 255, .08);
+    background: var(--bg-header);
+    border-bottom: 1px solid var(--border-color);
 }
 
 .nav {
@@ -53,7 +84,7 @@ body {
 }
 
 .logo i {
-    color: #ffb400;
+    color: var(--accent);
     font-size: 34px;
 }
 
@@ -84,12 +115,12 @@ body {
     bottom: -8px;
     width: 0%;
     height: 2px;
-    background: #ffb400;
+    background: var(--accent);
     transition: .3s;
 }
 
 .nav-links a:hover {
-    color: #ffb400;
+    color: var(--accent);
 }
 
 .nav-links a:hover::after {
@@ -109,7 +140,7 @@ body {
 }
 
 .nav-right i:hover {
-    color: #ffb400;
+    color: var(--accent);
     transform: scale(1.15);
 }
 
@@ -117,7 +148,7 @@ body {
     padding: 12px 30px;
     border: none;
     border-radius: 40px;
-    background: #ffb400;
+    background: var(--accent);
     color: #111;
     font-weight: bold;
     cursor: pointer;
@@ -129,6 +160,27 @@ body {
     box-shadow: 0 10px 25px rgba(255, 180, 0, .35);
 }
 
+.theme-toggle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--border-soft);
+    background: var(--bg-input);
+    color: var(--text-main);
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: .3s;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+    border-color: var(--accent);
+}
+
+/* ===== SEARCH BOX ===== */
 .search-box {
     display: flex;
     align-items: center;
@@ -143,7 +195,7 @@ body {
     outline: none;
     border-radius: 30px;
     background: rgba(255, 255, 255, .08);
-    color: #fff;
+    color: var(--text-main);
     font-size: 15px;
     opacity: 0;
     transition: .35s;
@@ -162,14 +214,15 @@ body {
 }
 
 .search-box i:hover {
-    color: #ffb400;
+    color: var(--accent);
     transform: scale(1.15);
 }
 
+/* ===== BURGER ===== */
 .burger {
     display: none;
     font-size: 28px;
-    color: #fff;
+    color: var(--text-main);
     cursor: pointer;
     z-index: 1100;
 }
@@ -188,7 +241,7 @@ body {
     padding: 10px 20px;
     border-radius: 30px;
     background: rgba(255, 180, 0, .15);
-    color: #ffb400;
+    color: var(--accent);
     border: 1px solid rgba(255, 180, 0, .3);
     margin-bottom: 20px;
 }
@@ -200,7 +253,7 @@ body {
 }
 
 .hero-content p {
-    color: #ddd;
+    color: var(--text-muted);
     font-size: 20px;
     line-height: 1.8;
     margin-bottom: 40px;
@@ -222,7 +275,7 @@ body {
 }
 
 .watch {
-    background: #ffb400;
+    background: var(--accent);
     color: #111;
 }
 
@@ -269,7 +322,7 @@ body {
     font-size: 46px;
     margin-bottom: 55px;
     text-align: center;
-    color: #fff;
+    color: var(--text-main);
     position: relative;
 }
 
@@ -277,7 +330,7 @@ body {
     content: "";
     width: 90px;
     height: 4px;
-    background: #ffb400;
+    background: var(--accent);
     display: block;
     margin: 15px auto;
     border-radius: 20px;
@@ -293,12 +346,61 @@ body {
 
 .movie-card {
     width: 350px;
-    background: #141414;
+    background: var(--bg-card);
     border-radius: 20px;
     overflow: hidden;
     transition: .4s;
     box-shadow: 0 15px 35px rgba(0, 0, 0, .45);
-    border: 1px solid #222;
+    border: 1px solid var(--border-color);
+    position: relative;
+}
+
+.fav-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(0, 0, 0, .55);
+    backdrop-filter: blur(6px);
+    color: var(--text-main);
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: .3s;
+}
+
+.fav-btn:hover {
+    background: rgba(0, 0, 0, .8);
+    transform: scale(1.1);
+}
+
+.fav-btn.active {
+    color: #ff4d6d;
+}
+
+.fav-btn-inline {
+    position: static;
+    width: auto;
+    height: auto;
+    border-radius: 40px;
+    padding: 10px 24px;
+    background: rgba(255, 255, 255, .08);
+    border: 2px solid #333;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    display: inline-block;
+}
+
+.fav-btn-inline.active {
+    border-color: #ff4d6d;
+    color: #ff4d6d;
 }
 
 .movie-card:hover {
@@ -325,7 +427,7 @@ body {
 
 .movie-card p {
     text-align: center;
-    color: #ffb400;
+    color: var(--accent);
     font-size: 18px;
     margin-bottom: 20px;
     font-weight: bold;
@@ -339,9 +441,9 @@ body {
     text-decoration: none;
     padding: 15px;
     border-radius: 35px;
-    border: 2px solid #ffb400;
+    border: 2px solid var(--accent);
     background: transparent;
-    color: #ffb400;
+    color: var(--accent);
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
@@ -349,13 +451,13 @@ body {
 }
 
 .movie-btn:hover {
-    background: #ffb400;
+    background: var(--accent);
     color: #111;
 }
 
 .no-results {
     text-align: center;
-    color: #888;
+    color: var(--text-faint);
     font-size: 18px;
     width: 100%;
     padding: 40px 0;
@@ -382,7 +484,7 @@ body {
 
 .genres {
     padding: 90px 0;
-    background: #101010;
+    background: var(--bg-card-alt);
 }
 
 .genre-container {
@@ -396,8 +498,8 @@ body {
     display: inline-block;
     padding: 15px 35px;
     border-radius: 40px;
-    border: 2px solid #ffb400;
-    color: #ffb400;
+    border: 2px solid var(--accent);
+    color: var(--accent);
     text-decoration: none;
     font-size: 18px;
     font-weight: 600;
@@ -406,13 +508,39 @@ body {
 }
 
 .genre-btn:hover {
-    background: #ffb400;
+    background: var(--accent);
     color: #111;
     transform: translateY(-5px);
     box-shadow: 0 10px 25px rgba(255, 180, 0, .3);
 }
 
+.genre-btn-featured {
+    background: linear-gradient(135deg, #ff6ec4, #7873f5);
+    border: none;
+    color: var(--text-main);
+    font-size: 22px;
+    padding: 20px 45px;
+    box-shadow: 0 10px 30px rgba(120, 115, 245, .45);
+    animation: pulseGlow 2s infinite;
+}
 
+.genre-btn-featured:hover {
+    background: linear-gradient(135deg, #ff6ec4, #7873f5);
+    color: var(--text-main);
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 0 15px 35px rgba(120, 115, 245, .6);
+}
+
+@keyframes pulseGlow {
+    0%, 100% {
+        box-shadow: 0 10px 30px rgba(120, 115, 245, .45);
+    }
+    50% {
+        box-shadow: 0 10px 40px rgba(255, 110, 196, .65);
+    }
+}
+
+/* ===== TRAILER MODAL ===== */
 .trailer-modal {
     display: none;
     position: fixed;
@@ -455,11 +583,11 @@ body {
     top: -40px;
     right: 0;
     font-size: 32px;
-    color: #ffb400;
+    color: var(--accent);
     cursor: pointer;
 }
 
-
+/* ===== MOVIE DETAIL PAGE ===== */
 .movie-detail-section {
     padding: 160px 0 90px;
     min-height: 100vh;
@@ -491,7 +619,7 @@ body {
 }
 
 .movie-detail-imdb {
-    color: #ffb400;
+    color: var(--accent);
     font-size: 20px;
     font-weight: bold;
     margin-bottom: 30px;
@@ -517,16 +645,33 @@ body {
 }
 
 .watch-full-btn {
+    display: inline-block;
     padding: 16px 36px;
     border-radius: 40px;
     border: none;
-    background: #333;
-    color: #999;
+    background: var(--accent);
+    color: #111;
     font-size: 16px;
     font-weight: bold;
-    cursor: not-allowed;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .35s;
 }
 
+.watch-full-btn:hover {
+    transform: translateY(-4px);
+    background: #ffc933;
+    box-shadow: 0 12px 25px rgba(255, 180, 0, .4);
+}
+
+.watch-full-btn-disabled {
+    background: #333;
+    color: var(--text-dim);
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* ===== AUTH MODAL ===== */
 .auth-modal {
     display: none;
     position: fixed;
@@ -547,8 +692,8 @@ body {
 .auth-box {
     width: 90%;
     max-width: 400px;
-    background: #141414;
-    border: 1px solid #222;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
     border-radius: 20px;
     padding: 40px 30px 30px;
     position: relative;
@@ -566,7 +711,7 @@ body {
     border: none;
     border-radius: 30px;
     background: transparent;
-    color: #999;
+    color: var(--text-dim);
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
@@ -574,7 +719,7 @@ body {
 }
 
 .auth-tab.active {
-    background: #ffb400;
+    background: var(--accent);
     color: #111;
 }
 
@@ -591,22 +736,22 @@ body {
 .auth-form input {
     padding: 14px 18px;
     border-radius: 30px;
-    border: 1px solid #333;
+    border: 1px solid var(--border-soft);
     outline: none;
-    background: rgba(255, 255, 255, .05);
-    color: #fff;
+    background: var(--bg-input);
+    color: var(--text-main);
     font-size: 15px;
 }
 
 .auth-form input:focus {
-    border-color: #ffb400;
+    border-color: var(--accent);
 }
 
 .auth-submit {
     padding: 14px;
     border-radius: 30px;
     border: none;
-    background: #ffb400;
+    background: var(--accent);
     color: #111;
     font-size: 16px;
     font-weight: bold;
@@ -625,6 +770,107 @@ body {
     min-height: 18px;
 }
 
+.load-more-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+}
+
+.load-more-btn {
+    padding: 16px 45px;
+    border-radius: 40px;
+    border: 2px solid var(--accent);
+    background: transparent;
+    color: var(--accent);
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .35s;
+}
+
+.load-more-btn:hover {
+    background: var(--accent);
+    color: #111;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(255, 180, 0, .35);
+}
+
+.sort-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.sort-controls label {
+    color: var(--text-muted);
+    font-size: 16px;
+}
+
+.sort-controls select {
+    padding: 10px 20px;
+    border-radius: 30px;
+    border: 2px solid var(--accent);
+    background: var(--bg-card);
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    outline: none;
+}
+
+.sort-controls select:hover {
+    background: #1c1c1c;
+}
+
+.error-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 150px 20px 80px;
+}
+
+.error-box {
+    max-width: 600px;
+}
+
+.error-code {
+    display: block;
+    font-size: 140px;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 10px;
+    text-shadow: 0 0 40px rgba(255, 180, 0, .4);
+}
+
+.error-box h1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.error-box p {
+    color: var(--text-muted);
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 40px;
+}
+
+.error-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.related-section {
+    padding: 30px 0 90px;
+}
+
 .contact {
     padding: 90px 0;
     text-align: center;
@@ -632,7 +878,7 @@ body {
 
 .contact-item {
     font-size: 20px;
-    color: #ddd;
+    color: var(--text-muted);
     margin: 15px 0;
     display: flex;
     align-items: center;
@@ -641,7 +887,7 @@ body {
 }
 
 .contact-item i {
-    color: #ffb400;
+    color: var(--accent);
     font-size: 22px;
 }
 
@@ -656,8 +902,8 @@ body {
     line-height: 60px;
     text-align: center;
     border-radius: 50%;
-    background: #151515;
-    color: #ffb400;
+    background: var(--bg-card-alt);
+    color: var(--accent);
     font-size: 28px;
     margin: 0 10px;
     cursor: pointer;
@@ -665,20 +911,20 @@ body {
 }
 
 .social a:hover {
-    background: #ffb400;
+    background: var(--accent);
     color: #111;
     transform: translateY(-6px) rotate(10deg);
 }
 
 footer {
-    background: #080808;
-    border-top: 1px solid #222;
+    background: var(--bg-card-alt);
+    border-top: 1px solid var(--border-color);
     text-align: center;
     padding: 30px 0;
 }
 
 footer p {
-    color: #888;
+    color: var(--text-faint);
     font-size: 17px;
 }
 
@@ -691,7 +937,7 @@ footer p {
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #ffb400;
+    background: var(--accent);
     border-radius: 20px;
 }
 
@@ -713,10 +959,26 @@ footer p {
 
 @media(max-width:900px) {
 
-    .nav {
-        flex-wrap: wrap;
-        gap: 15px;
-        padding: 15px 0;
+    .burger {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: fixed;
+        top: 85px;
+        left: 0;
+        width: 100%;
+        background: rgba(0, 0, 0, .95);
+        backdrop-filter: blur(12px);
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 0;
+        gap: 25px;
+    }
+
+    .nav-links.active {
+        display: flex;
     }
 
     .hero-content {
@@ -770,6 +1032,14 @@ footer p {
 
 @media(max-width:600px) {
 
+    .nav {
+        flex-wrap: wrap;
+        row-gap: 12px;
+        height: auto;
+        min-height: 85px;
+        padding: 12px 0;
+    }
+
     .hero-content h1 {
         font-size: 38px;
     }
@@ -778,30 +1048,8 @@ footer p {
         font-size: 17px;
     }
 
-    .burger {
-        display: block;
-    }
-
     .search-box input.active {
         width: 130px;
-    }
-
-    .nav-links {
-        display: none;
-        position: fixed;
-        top: 70px;
-        left: 0;
-        width: 100%;
-        background: rgba(0, 0, 0, .95);
-        backdrop-filter: blur(12px);
-        flex-direction: column;
-        text-align: center;
-        padding: 30px 0;
-        gap: 25px;
-    }
-
-    .nav-links.active {
-        display: flex;
     }
 
     .logo h2 {
@@ -826,6 +1074,14 @@ footer p {
         height: 50px;
         line-height: 50px;
         font-size: 22px;
+    }
+
+    .error-code {
+        font-size: 90px;
+    }
+
+    .error-box h1 {
+        font-size: 26px;
     }
 
 }

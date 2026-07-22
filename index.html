@@ -6,7 +6,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Free Movies</title>
+    <title>Free Movies - Watch Trailers, Ratings & Discover Movies</title>
+
+    <meta name="description" content="Discover the best movies from every genre. Watch official trailers, explore IMDb ratings, and find your next favorite movie for free.">
+    <meta name="keywords" content="free movies, movie trailers, IMDb ratings, action movies, drama movies, sci-fi movies, cartoon movies">
+
+    <meta property="og:title" content="Free Movies - Watch Trailers, Ratings & Discover Movies">
+    <meta property="og:description" content="Discover the best movies from every genre. Watch official trailers, explore IMDb ratings, and find your next favorite movie.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="imgs/moviephoto.jpg">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Movies">
+    <meta name="twitter:description" content="Discover the best movies from every genre and watch official trailers for free.">
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
     <link rel="stylesheet" href="style.css">
 
@@ -15,6 +29,8 @@
 </head>
 
 <body>
+
+    <script>if(localStorage.getItem('fm_theme')==='light')document.body.classList.add('light-mode');</script>
 
     <header class="header">
 
@@ -32,6 +48,8 @@
                     <li><a href="movies.html">Movies</a></li>
                     <li><a href="index.html#genres">Genres</a></li>
                     <li><a href="index.html#top">Top Rated</a></li>
+                    <li><a href="genre.html?genre=cartoon">Cartoons</a></li>
+                    <li><a href="favorites.html">My List</a></li>
                     <li><a href="index.html#contact">Contact</a></li>
                 </ul>
 
@@ -40,6 +58,8 @@
                         <input type="text" id="searchInput" placeholder="Search movies...">
                         <i class="fa-solid fa-magnifying-glass" id="searchIcon"></i>
                     </div>
+
+                    <button id="themeToggle" class="theme-toggle" title="Toggle theme">🌙</button>
 
                     <button id="loginBtn">Login</button>
                 </div>
@@ -109,7 +129,9 @@
 
                 <div class="movie-card">
 
-                    <img src="imgs/interstellar.jpg" alt="Interstellar">
+                    <button class="fav-btn" data-id="interstellar">♡</button>
+
+                    <img src="imgs/interstellar.jpg" alt="Interstellar" loading="lazy">
 
                     <h3>Interstellar</h3>
 
@@ -124,7 +146,9 @@
 
                 <div class="movie-card">
 
-                    <img src="imgs/johnwick4.jpg" alt="John Wick">
+                    <button class="fav-btn" data-id="johnwick4">♡</button>
+
+                    <img src="imgs/johnwick4.jpg" alt="John Wick" loading="lazy">
 
                     <h3>John Wick 4</h3>
 
@@ -140,7 +164,9 @@
 
                 <div class="movie-card">
 
-                    <img src="imgs/dune2.jpg" alt="Dune">
+                    <button class="fav-btn" data-id="dune2">♡</button>
+
+                    <img src="imgs/dune2.jpg" alt="Dune" loading="lazy">
 
                     <h3>Dune: Part Two</h3>
 
@@ -155,7 +181,9 @@
 
                 <div class="movie-card">
 
-                    <img src="imgs/inception.jpg" alt="Inception">
+                    <button class="fav-btn" data-id="inception">♡</button>
+
+                    <img src="imgs/inception.jpg" alt="Inception" loading="lazy">
 
                     <h3>Inception</h3>
 
@@ -171,7 +199,9 @@
 
                 <div class="movie-card">
 
-                    <img src="imgs/oppenheimer.jpg" alt="Oppenheimer">
+                    <button class="fav-btn" data-id="oppenheimer">♡</button>
+
+                    <img src="imgs/oppenheimer.jpg" alt="Oppenheimer" loading="lazy">
 
                     <h3>Oppenheimer</h3>
 
@@ -186,7 +216,9 @@
 
                 <div class="movie-card">
 
-                    <img src="imgs/batman.jpg" alt="Batman">
+                    <button class="fav-btn" data-id="batman">♡</button>
+
+                    <img src="imgs/batman.jpg" alt="Batman" loading="lazy">
 
                     <h3>The Batman</h3>
 
@@ -216,6 +248,8 @@
 
             <div class="genre-container">
 
+                <a href="genre.html?genre=cartoon" class="genre-btn genre-btn-featured">🧸 Cartoon</a>
+
                 <a href="genre.html?genre=action" class="genre-btn">Action</a>
 
                 <a href="genre.html?genre=adventure" class="genre-btn">Adventure</a>
@@ -227,8 +261,6 @@
                 <a href="genre.html?genre=drama" class="genre-btn">Drama</a>
 
                 <a href="genre.html?genre=thriller" class="genre-btn">Thriller</a>
-
-                <a href="genre.html?genre=cartoon" class="genre-btn">Cartoon</a>
 
             </div>
 
@@ -250,7 +282,9 @@
 
                 <div class="movie-card">
 
-                    <img src="imgs/darkknight.jpg" alt="Dark Knight">
+                    <button class="fav-btn" data-id="darkknight">♡</button>
+
+                    <img src="imgs/darkknight.jpg" alt="Dark Knight" loading="lazy">
 
                     <h3>The Dark Knight</h3>
 
@@ -266,7 +300,9 @@
 
                 <div class="movie-card">
 
-                    <img src="imgs/joker.jpg" alt="Joker">
+                    <button class="fav-btn" data-id="joker">♡</button>
+
+                    <img src="imgs/joker.jpg" alt="Joker" loading="lazy">
 
                     <h3>Joker</h3>
 
@@ -282,7 +318,9 @@
 
                 <div class="movie-card">
 
-                    <img src="imgs/endgame.jpg" alt="Endgame">
+                    <button class="fav-btn" data-id="endgame">♡</button>
+
+                    <img src="imgs/endgame.jpg" alt="Endgame" loading="lazy">
 
                     <h3>Avengers: Endgame</h3>
 
@@ -388,7 +426,7 @@
 
     </footer>
 
-
+    <!-- Trailer modal oynasi -->
     <div class="trailer-modal" id="trailerModal">
         <div class="modal-content">
             <span class="close-modal" id="closeModal">&times;</span>
@@ -398,7 +436,7 @@
         </div>
     </div>
 
-
+    <!-- Login/Register modal -->
     <div class="auth-modal" id="authModal">
         <div class="auth-box">
 

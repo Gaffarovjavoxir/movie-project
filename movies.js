@@ -1,3 +1,7 @@
+// Barcha filmlar shu yerda saqlanadi.
+// Yangi film qo'shish uchun shu massivga yangi obyekt qo'shing.
+// genre qiymatlari: action, adventure, scifi, crime, drama, thriller
+
 const movies = [
     { id: "interstellar", title: "Interstellar", imdb: 8.7, genre: "scifi", poster: "imgs/interstellar.jpg", trailer: "zSWdZVtXT7E" },
     { id: "johnwick4", title: "John Wick 4", imdb: 7.7, genre: "action", poster: "imgs/johnwick4.jpg", trailer: "Zg3NGkwzGgw" },
@@ -9,18 +13,20 @@ const movies = [
     { id: "joker", title: "Joker", imdb: 8.4, genre: "drama", poster: "imgs/joker.jpg", trailer: "zAGVQLHvwOY" },
     { id: "endgame", title: "Avengers: Endgame", imdb: 8.4, genre: "action", poster: "imgs/endgame.jpg", trailer: "TcMBFSGVi1c" },
 
+    // Adventure
     { id: "jumanji", title: "Jumanji: Welcome to the Jungle", imdb: 6.9, genre: "adventure", poster: "imgs/jumanji.jpg", trailer: "2QKg5SZ_35I" },
     { id: "pirates5", title: "Pirates of the Caribbean: Dead Men Tell No Tales", imdb: 6.5, genre: "adventure", poster: "imgs/pirates5.jpg", trailer: "Hgeu5rhoxxY" },
     { id: "jackgiant", title: "Jack the Giant Slayer", imdb: 6.3, genre: "adventure", poster: "imgs/jackgiant.jpg", trailer: "UTfu1ZGN_7M" },
 
-   
+    // Crime
     { id: "knivesout", title: "Knives Out", imdb: 7.9, genre: "crime", poster: "imgs/knivesout.jpg", trailer: "qGqiHJTsRkQ" },
     { id: "zodiac", title: "Zodiac", imdb: 7.7, genre: "crime", poster: "imgs/zodiac.jpg", trailer: "ptcs9xdknqE" },
     { id: "sherlockholmes", title: "Sherlock Holmes", imdb: 7.6, genre: "crime", poster: "imgs/sherlockholmes.jpg", trailer: "fwppUFXoN5Y" },
 
-  
+    // Thriller
     { id: "sinners", title: "Sinners", imdb: 7.5, genre: "thriller", poster: "imgs/sinners.jpg", trailer: "2DsMQKSOVXg" },
 
+    // Cartoon
     { id: "tangled", title: "Tangled", imdb: 7.7, genre: "cartoon", poster: "imgs/tangled.jpg", trailer: "CUvYeNKWvOs" },
     { id: "insideout", title: "Inside Out", imdb: 8.1, genre: "cartoon", poster: "imgs/insideout.jpg", trailer: "yRUAzGQ3nSY" },
     { id: "thenutjob", title: "The Nut Job", imdb: 5.6, genre: "cartoon", poster: "imgs/thenutjob.jpg", trailer: "y3OAO9K5OEQ" },

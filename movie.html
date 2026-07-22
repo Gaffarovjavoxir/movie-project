@@ -8,6 +8,14 @@
 
     <title>Movie - Free Movies</title>
 
+    <meta name="description" id="metaDescription" content="Watch the official trailer and check the IMDb rating for this movie on Free Movies.">
+    <meta property="og:title" id="ogTitle" content="Free Movies">
+    <meta property="og:description" id="ogDescription" content="Watch the official trailer and check the IMDb rating.">
+    <meta property="og:type" content="video.movie">
+    <meta property="og:image" id="ogImage" content="">
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
     <link rel="stylesheet" href="style.css">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -15,6 +23,8 @@
 </head>
 
 <body>
+
+    <script>if(localStorage.getItem('fm_theme')==='light')document.body.classList.add('light-mode');</script>
 
     <header class="header">
 
@@ -32,6 +42,8 @@
                     <li><a href="movies.html">Movies</a></li>
                     <li><a href="index.html#genres">Genres</a></li>
                     <li><a href="index.html#top">Top Rated</a></li>
+                    <li><a href="genre.html?genre=cartoon">Cartoons</a></li>
+                    <li><a href="favorites.html">My List</a></li>
                     <li><a href="index.html#contact">Contact</a></li>
                 </ul>
 
@@ -40,6 +52,8 @@
                         <input type="text" id="searchInput" placeholder="Search movies...">
                         <i class="fa-solid fa-magnifying-glass" id="searchIcon"></i>
                     </div>
+
+                    <button id="themeToggle" class="theme-toggle" title="Toggle theme">🌙</button>
 
                     <button id="loginBtn">Login</button>
                 </div>
@@ -68,6 +82,8 @@
 
                     <h1 id="movieTitle"></h1>
 
+                    <button class="fav-btn fav-btn-inline" id="movieFavBtn">♡ Add to My List</button>
+
                     <p class="movie-detail-imdb" id="movieImdb"></p>
 
                     <div class="movie-detail-trailer">
@@ -76,15 +92,27 @@
                         </div>
                     </div>
 
-                    <button class="watch-full-btn" disabled>
-                        🔒 Watch Full Movie (Coming Soon)
-                    </button>
+                    <a href="#" class="watch-full-btn watch-full-btn-disabled" id="watchFullBtn">
+                        🔒 Watch Full Movie (Loading...)
+                    </a>
 
                 </div>
 
             </div>
 
             <p class="no-results" id="movieNotFound">Movie not found 🎬</p>
+
+        </div>
+
+    </section>
+
+    <section class="related-section" id="relatedSection">
+
+        <div class="container">
+
+            <h2 class="section-title">🎞️ You Might Also Like</h2>
+
+            <div class="movie-container" id="relatedMovies"></div>
 
         </div>
 
@@ -106,7 +134,7 @@
 
     </footer>
 
-
+    <!-- Login/Register modal -->
     <div class="auth-modal" id="authModal">
         <div class="auth-box">
 

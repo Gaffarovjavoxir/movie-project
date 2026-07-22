@@ -8,6 +8,13 @@
 
     <title>Genre - Free Movies</title>
 
+    <meta name="description" content="Explore movies by genre - action, adventure, sci-fi, crime, drama, thriller and cartoons. Watch trailers and check IMDb ratings.">
+    <meta property="og:title" content="Browse by Genre - Free Movies">
+    <meta property="og:description" content="Explore movies by genre and discover your next favorite film.">
+    <meta property="og:type" content="website">
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
     <link rel="stylesheet" href="style.css">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -15,6 +22,8 @@
 </head>
 
 <body>
+
+    <script>if(localStorage.getItem('fm_theme')==='light')document.body.classList.add('light-mode');</script>
 
     <header class="header">
 
@@ -32,6 +41,8 @@
                     <li><a href="movies.html">Movies</a></li>
                     <li><a href="index.html#genres">Genres</a></li>
                     <li><a href="index.html#top">Top Rated</a></li>
+                    <li><a href="genre.html?genre=cartoon">Cartoons</a></li>
+                    <li><a href="favorites.html">My List</a></li>
                     <li><a href="index.html#contact">Contact</a></li>
                 </ul>
 
@@ -40,6 +51,8 @@
                         <input type="text" id="searchInput" placeholder="Search movies...">
                         <i class="fa-solid fa-magnifying-glass" id="searchIcon"></i>
                     </div>
+
+                    <button id="themeToggle" class="theme-toggle" title="Toggle theme">🌙</button>
 
                     <button id="loginBtn">Login</button>
                 </div>
@@ -84,6 +97,7 @@
 
     </footer>
 
+    <!-- Trailer modal oynasi -->
     <div class="trailer-modal" id="trailerModal">
         <div class="modal-content">
             <span class="close-modal" id="closeModal">&times;</span>
@@ -93,7 +107,7 @@
         </div>
     </div>
 
-
+    <!-- Login/Register modal -->
     <div class="auth-modal" id="authModal">
         <div class="auth-box">
 
