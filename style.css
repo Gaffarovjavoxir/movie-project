@@ -795,6 +795,55 @@ body {
     box-shadow: 0 12px 25px rgba(255, 180, 0, .35);
 }
 
+.discover-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.discover-tab {
+    padding: 12px 28px;
+    border-radius: 40px;
+    border: 2px solid var(--border-soft);
+    background: transparent;
+    color: var(--text-dim);
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.discover-tab:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.discover-tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #111;
+}
+
+.tmdb-warning {
+    max-width: 700px;
+    margin: 0 auto 40px;
+    padding: 20px 25px;
+    background: rgba(255, 80, 80, .1);
+    border: 1px solid rgba(255, 80, 80, .4);
+    border-radius: 14px;
+    color: #ff8080;
+    text-align: center;
+    line-height: 1.7;
+}
+
+.tmdb-warning code {
+    background: rgba(255, 255, 255, .1);
+    padding: 2px 8px;
+    border-radius: 6px;
+}
+
 .sort-controls {
     display: flex;
     justify-content: center;
