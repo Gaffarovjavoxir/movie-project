@@ -12,8 +12,8 @@ function renderBatch() {
     nextBatch.forEach(movie => {
         const imdbText = movie.imdb ? `⭐ IMDb ${movie.imdb}` : "🔜 Coming Soon";
         const buttonHtml = movie.trailer
-            ? `<a href="movie.html?id=${movie.id}" class="movie-btn">Watch Trailer</a>`
-            : `<button class="movie-btn" disabled style="opacity:.5;cursor:not-allowed;">Coming Soon</button>`;
+            ? `<a href="movie.html?id=${movie.id}" class="movie-btn">${t("watch_trailer")}</a>`
+            : `<button class="movie-btn" disabled style="opacity:.5;cursor:not-allowed;">${t("coming_soon")}</button>`;
 
         allMoviesContainer.innerHTML += `
             <div class="movie-card">

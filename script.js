@@ -1,3 +1,26 @@
+/* ===== LANGUAGE SWITCHER ===== */
+const langBtn = document.getElementById("langBtn");
+const langDropdown = document.getElementById("langDropdown");
+
+if (langBtn && langDropdown) {
+    langBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        langDropdown.classList.toggle("active");
+    });
+
+    document.querySelectorAll(".lang-option").forEach(opt => {
+        opt.addEventListener("click", () => {
+            const lang = opt.getAttribute("data-lang");
+            localStorage.setItem("fm_lang", lang);
+            location.reload();
+        });
+    });
+
+    document.addEventListener("click", () => {
+        langDropdown.classList.remove("active");
+    });
+}
+
 /* ===== THEME TOGGLE (Dark/Light) ===== */
 const themeToggle = document.getElementById("themeToggle");
 

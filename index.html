@@ -44,25 +44,34 @@
                 </div>
 
                 <ul class="nav-links" id="navLinks">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="movies.html">Movies</a></li>
-                    <li><a href="discover.html">Discover</a></li>
-                    <li><a href="index.html#genres">Genres</a></li>
-                    <li><a href="index.html#top">Top Rated</a></li>
-                    <li><a href="genre.html?genre=cartoon">Cartoons</a></li>
-                    <li><a href="favorites.html">My List</a></li>
-                    <li><a href="index.html#contact">Contact</a></li>
+                    <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+                    <li><a href="movies.html" data-i18n="nav_movies">Movies</a></li>
+                    <li><a href="discover.html" data-i18n="nav_discover">Discover</a></li>
+                    <li><a href="index.html#genres" data-i18n="nav_genres">Genres</a></li>
+                    <li><a href="index.html#top" data-i18n="nav_top">Top Rated</a></li>
+                    <li><a href="genre.html?genre=cartoon" data-i18n="nav_cartoons">Cartoons</a></li>
+                    <li><a href="favorites.html" data-i18n="nav_mylist">My List</a></li>
+                    <li><a href="index.html#contact" data-i18n="nav_contact">Contact</a></li>
                 </ul>
 
                 <div class="nav-right">
                     <div class="search-box">
-                        <input type="text" id="searchInput" placeholder="Search movies...">
+                        <input type="text" id="searchInput" placeholder="Search movies..." data-i18n-placeholder="search_placeholder">
                         <i class="fa-solid fa-magnifying-glass" id="searchIcon"></i>
+                    </div>
+
+                    <div class="lang-switcher" id="langSwitcher">
+                        <button class="lang-btn" id="langBtn">🌐 <span id="langBtnLabel">UZ</span></button>
+                        <div class="lang-dropdown" id="langDropdown">
+                            <div class="lang-option" data-lang="uz">🇺🇿 O'zbek</div>
+                            <div class="lang-option" data-lang="ru">🇷🇺 Русский</div>
+                            <div class="lang-option" data-lang="en">🇬🇧 English</div>
+                        </div>
                     </div>
 
                     <button id="themeToggle" class="theme-toggle" title="Toggle theme">🌙</button>
 
-                    <button id="loginBtn">Login</button>
+                    <button id="loginBtn" data-i18n="login_btn">Login</button>
                 </div>
 
                 <div class="burger" id="burger">
@@ -83,16 +92,16 @@
 
             <div class="hero-content">
 
-                <span class="tag">
+                <span class="tag" data-i18n="hero_tag">
                     🎬 #1 Movie Collection
                 </span>
 
-                <h1>
+                <h1 data-i18n="hero_title">
                     Unlimited Movies,<br>
                     One Place.
                 </h1>
 
-                <p>
+                <p data-i18n="hero_desc">
                     Discover the best movies from every genre.
                     Watch official trailers, explore ratings,
                     and find your next favorite movie.
@@ -100,11 +109,11 @@
 
                 <div class="hero-buttons">
 
-                    <a href="#trending" class="watch">
+                    <a href="#trending" class="watch" data-i18n="hero_browse">
                         Browse Movies
                     </a>
 
-                    <a href="#trending" class="trailer">
+                    <a href="#trending" class="trailer" data-i18n="hero_trailers">
                         Watch Trailers
                     </a>
 
@@ -121,7 +130,7 @@
 
         <div class="container">
 
-            <h2 class="section-title">
+            <h2 class="section-title" data-i18n="section_trending">
                 🔥 Trending Movies
             </h2>
 
@@ -230,7 +239,7 @@
                     </a>
                 </div>
 
-                <p class="no-results">No movies found 🎬</p>
+                <p class="no-results" data-i18n="no_results">No movies found 🎬</p>
 
             </div>
 
@@ -243,25 +252,25 @@
 
         <div class="container">
 
-            <h2 class="section-title">
+            <h2 class="section-title" data-i18n="section_genres">
                 🎭 Genres
             </h2>
 
             <div class="genre-container">
 
-                <a href="genre.html?genre=cartoon" class="genre-btn genre-btn-featured">🧸 Cartoon</a>
+                <a href="genre.html?genre=cartoon" class="genre-btn genre-btn-featured" data-i18n="genre_cartoon">🧸 Cartoon</a>
 
-                <a href="genre.html?genre=action" class="genre-btn">Action</a>
+                <a href="genre.html?genre=action" class="genre-btn" data-i18n="genre_action">Action</a>
 
-                <a href="genre.html?genre=adventure" class="genre-btn">Adventure</a>
+                <a href="genre.html?genre=adventure" class="genre-btn" data-i18n="genre_adventure">Adventure</a>
 
-                <a href="genre.html?genre=scifi" class="genre-btn">Sci-Fi</a>
+                <a href="genre.html?genre=scifi" class="genre-btn" data-i18n="genre_scifi">Sci-Fi</a>
 
-                <a href="genre.html?genre=crime" class="genre-btn">Crime</a>
+                <a href="genre.html?genre=crime" class="genre-btn" data-i18n="genre_crime">Crime</a>
 
-                <a href="genre.html?genre=drama" class="genre-btn">Drama</a>
+                <a href="genre.html?genre=drama" class="genre-btn" data-i18n="genre_drama">Drama</a>
 
-                <a href="genre.html?genre=thriller" class="genre-btn">Thriller</a>
+                <a href="genre.html?genre=thriller" class="genre-btn" data-i18n="genre_thriller">Thriller</a>
 
             </div>
 
@@ -274,7 +283,7 @@
 
         <div class="container">
 
-            <h2 class="section-title">
+            <h2 class="section-title" data-i18n="section_top">
                 ⭐ Top Rated Movies
             </h2>
 
@@ -333,7 +342,7 @@
 
                 </div>
 
-                <p class="no-results">No movies found 🎬</p>
+                <p class="no-results" data-i18n="no_results">No movies found 🎬</p>
 
             </div>
 
@@ -345,7 +354,7 @@
 
         <div class="container">
 
-            <h2 class="section-title">
+            <h2 class="section-title" data-i18n="section_about">
                 🎬 About Free Movies
             </h2>
 
@@ -364,7 +373,7 @@
 
         <div class="container">
 
-            <h2 class="section-title">
+            <h2 class="section-title" data-i18n="section_contact">
                 📞 Contact Us
             </h2>
 
@@ -415,11 +424,11 @@
 
         <div class="container">
 
-            <p>
+            <p data-i18n="footer_rights">
                 © 2026 Free Movies. All Rights Reserved.
             </p>
 
-            <p>
+            <p data-i18n="footer_designed">
                 Designed by Javohir
             </p>
 
@@ -444,22 +453,22 @@
             <span class="close-modal" id="closeAuthModal">&times;</span>
 
             <div class="auth-tabs">
-                <button class="auth-tab active" data-tab="login">Login</button>
-                <button class="auth-tab" data-tab="register">Register</button>
+                <button class="auth-tab active" data-tab="login" data-i18n="login_title">Login</button>
+                <button class="auth-tab" data-tab="register" data-i18n="register_title">Register</button>
             </div>
 
             <form class="auth-form active" id="loginForm">
-                <input type="email" placeholder="Email" required>
-                <input type="password" placeholder="Password" required>
-                <button type="submit" class="auth-submit">Login</button>
+                <input type="email" placeholder="Email" required data-i18n-placeholder="email_placeholder">
+                <input type="password" placeholder="Password" required data-i18n-placeholder="password_placeholder">
+                <button type="submit" class="auth-submit" data-i18n="login_title">Login</button>
                 <p class="auth-error" id="loginError"></p>
             </form>
 
             <form class="auth-form" id="registerForm">
-                <input type="text" placeholder="Full Name" required>
-                <input type="email" placeholder="Email" required>
+                <input type="text" placeholder="Full Name" required data-i18n-placeholder="fullname_placeholder">
+                <input type="email" placeholder="Email" required data-i18n-placeholder="email_placeholder">
                 <input type="password" placeholder="Password (min 6 characters)" required minlength="6">
-                <button type="submit" class="auth-submit">Register</button>
+                <button type="submit" class="auth-submit" data-i18n="register_title">Register</button>
                 <p class="auth-error" id="registerError"></p>
             </form>
 
@@ -467,6 +476,7 @@
     </div>
 
     <script src="movies.js"></script>
+    <script src="lang.js"></script>
     <script src="script.js"></script>
 
 </body>
