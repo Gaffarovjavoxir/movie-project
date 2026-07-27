@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /favorites.html
+
+Sitemap: https://free-movie-sable-iota.vercel.app/sitemap.xml
